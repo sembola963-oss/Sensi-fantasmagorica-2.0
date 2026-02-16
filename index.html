@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>fantasma sensi 2.0 👻</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0a001a,#3a0066,#000);
+color:white;
+text-align:center;
+}
+
+/* LOADING */
+#loadingScreen{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.loading-bar{
+width:80%;
+height:25px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.loading-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00ff88,#a020f0);
+}
+
+#ativarBtn{
+margin-top:20px;
+padding:12px 25px;
+background:#00ff88;
+color:black;
+font-weight:bold;
+border:none;
+border-radius:10px;
+display:none;
+}
+
+#app{display:none;}
+
+h1{
+padding:20px;
+text-shadow:0 0 15px #a020f0;
+}
+
+.menu{
+background:linear-gradient(90deg,#2a003f,#000);
+padding:15px;
+}
+
+.menu button{
+background:#a020f0;
+color:white;
+padding:10px;
+margin:5px;
+border:none;
+border-radius:8px;
+}
+
+.section{display:none;padding:20px;}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:15px;
+border-radius:10px;
+margin:15px;
+}
+
+.barra{
+width:100%;
+height:20px;
+background:#222;
+border-radius:10px;
+margin-top:10px;
+}
+
+.barra-interna{
+height:100%;
+border-radius:10px;
+background:linear-gradient(90deg,#00ff88,#a020f0);
+}
+
+.ranking-item{
+padding:8px;
+margin:5px;
+background:#111;
+border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loadingScreen">
+<h2>👻 ativando o fantasma sensi...</h2>
+<div class="loading-bar">
+<div class="loading-fill" id="loadingFill"></div>
+</div>
+<button id="ativarBtn" onclick="ativar()">ATIVAR 👻</button>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<h1>👻 FANTASMA SENSI 2.0 👻</h1>
+
+<div class="menu">
+<button onclick="mostrar('aleatoria')">ALEATÓRIA</button>
+<button onclick="mostrar('famosos')">FAMOSOS</button>
+<button onclick="mostrar('celular')">CRIAR POR CELULAR</button>
+<button onclick="mostrar('otimizacao')">OTIMIZAÇÃO</button>
+<button onclick="mostrar('ranking')">RANKING</button>
+<button onclick="mostrar('top1')">TOP 1</button>
+</div>
+
+<!-- ALEATORIA -->
+<div id="aleatoria" class="section">
+<h2>🎲 Aleatória Completa</h2>
+<div class="card">
+<button onclick="gerarAleatoria()">GERAR</button>
+<div id="resultadoAleatoria"></div>
+</div>
+</div>
+
+<!-- FAMOSOS -->
+<div id="famosos" class="section">
+<h2>👑 Todos os Famosos</h2>
+
+<button onclick="selecionarFamoso('Fantasma FF','EXTREMA CAPA',600)">Fantasma FF</button>
+<button onclick="selecionarFamoso('Phzin','CAPA',580)">Phzin</button>
+<button onclick="selecionarFamoso('Nobru','CONTROLADA',540)">Nobru</button>
+<button onclick="selecionarFamoso('Bak','RUSH',560)">Bak</button>
+<button onclick="selecionarFamoso('Marechal','PRECISÃO',550)">Marechal</button>
+<button onclick="selecionarFamoso('Freitas','AGRESSIVO',565)">Freitas</button>
+<button onclick="selecionarFamoso('Sadx','RÁPIDA',570)">Sadx</button>
+<button onclick="selecionarFamoso('Xauan','BALANCEADA',555)">Xauan</button>
+<button onclick="selecionarFamoso('BlackN444','RUSH CAPA',575)">BlackN444</button>
+<button onclick="selecionarFamoso('Two9','AGRESSIVO',570)">Two9</button>
+<button onclick="selecionarFamoso('Apelapato','PRECISO',545)">Apelapato</button>
+<button onclick="selecionarFamoso('Manomax','RUSH',560)">Manomax</button>
+<button onclick="selecionarFamoso('Ldzinn','CAPA RÁPIDA',585)">Ldzinn</button>
+<button onclick="selecionarFamoso('Mandela','BALANCEADA',550)">Mandela</button>
+<button onclick="selecionarFamoso('Yelow','RUSH INSANO',590)">Yelow</button>
+
+<div class="card">
+<div id="resultadoFamoso"></div>
+</div>
+</div>
+
+<!-- CELULAR -->
+<div id="celular" class="section">
+<h2>📱 Criar por Celular</h2>
+<div class="card">
+<select id="tipoCelular">
+<option value="fraco">Fraco</option>
+<option value="medio">Médio</option>
+<option value="forte">Forte</option>
+</select>
+<button onclick="gerarPorCelular()">GERAR</button>
+<div id="resultadoCelular"></div>
+</div>
+</div>
+
+<!-- OTIMIZAÇÃO -->
+<div id="otimizacao" class="section">
+<h2>⚙️ Otimização</h2>
+<div class="card">
+• Gráfico Suave<br>
+• Alta FPS<br>
+• Sombra OFF<br>
+• Limpar Cache<br>
+• Fechar Apps
+</div>
+</div>
+
+<!-- RANKING -->
+<div id="ranking" class="section">
+<h2>🏆 Ranking Oficial</h2>
+<div class="ranking-item">🥇 Fantasma FF 👻🔥</div>
+<div class="ranking-item">🥈 Ldzinn</div>
+<div class="ranking-item">🥉 Yelow</div>
+<div class="ranking-item">4️⃣ Phzin</div>
+<div class="ranking-item">5️⃣ BlackN444</div>
+<div class="ranking-item">6️⃣ Bak</div>
+<div class="ranking-item">7️⃣ Two9</div>
+<div class="ranking-item">8️⃣ Nobru</div>
+<div class="ranking-item">9️⃣ Marechal</div>
+</div>
+
+<!-- TOP 1 -->
+<div id="top1" class="section">
+<h2>👻 Fantasma TOP 1</h2>
+<div class="card">
+DPI: 600<br>
+Geral: 198<br>
+Red: 195<br>
+2x: 185<br>
+4x: 175<br>
+AWM: 160<br>
+Olhadinha: 190
+</div>
+</div>
+
+</div>
+
+<script>
+
+let p=0;
+let load=setInterval(()=>{
+p++;
+document.getElementById("loadingFill").style.width=p+"%";
+if(p>=100){
+clearInterval(load);
+document.getElementById("ativarBtn").style.display="block";
+}
+},25);
+
+function ativar(){
+document.getElementById("loadingScreen").style.display="none";
+document.getElementById("app").style.display="block";
+}
+
+function mostrar(secao){
+document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+document.getElementById(secao).style.display="block";
+}
+
+let famosoAtual,estiloAtual,dpiAtual;
+
+function selecionarFamoso(nome,estilo,dpi){
+famosoAtual=nome;
+estiloAtual=estilo;
+dpiAtual=dpi;
+gerarFamoso();
+}
+
+function gerarFamoso(){
+let base=170+Math.floor(Math.random()*25);
+let s={
+geral:base+15,
+red:base+10,
+x2:base,
+x4:base-10,
+awm:base-30,
+olho:base+12,
+dpi:dpiAtual
+};
+mostrarResultado("resultadoFamoso",s,famosoAtual+" - "+estiloAtual,true);
+}
+
+function gerarAleatoria(){
+let s={
+geral:Math.floor(Math.random()*201),
+red:Math.floor(Math.random()*201),
+x2:Math.floor(Math.random()*201),
+x4:Math.floor(Math.random()*201),
+awm:Math.floor(Math.random()*201),
+olho:Math.floor(Math.random()*201),
+dpi:520+Math.floor(Math.random()*100)
+};
+mostrarResultado("resultadoAleatoria",s,"ALEATÓRIA",false);
+}
+
+function gerarPorCelular(){
+let tipo=document.getElementById("tipoCelular").value;
+let base=(tipo==="fraco")?150:(tipo==="medio")?170:185;
+let s={
+geral:base+10,
+red:base+5,
+x2:base,
+x4:base-15,
+awm:base-35,
+olho:base+8,
+dpi:500+Math.floor(Math.random()*80)
+};
+mostrarResultado("resultadoCelular",s,"CELULAR "+tipo.toUpperCase(),false);
+}
+
+function mostrarResultado(id,s,titulo,outra){
+let media=Math.floor((s.geral+s.red+s.x2+s.x4+s.awm+s.olho)/12);
+document.getElementById(id).innerHTML=
+`🔥 ${titulo}<br><br>
+DPI: ${s.dpi}<br><br>
+Geral: ${s.geral}<br>
+Red Dot: ${s.red}<br>
+2x: ${s.x2}<br>
+4x: ${s.x4}<br>
+AWM: ${s.awm}<br>
+Olhadinha: ${s.olho}
+<div class="barra">
+<div class="barra-interna" style="width:${media}%"></div>
+</div>
+${outra?'<br><button onclick="gerarFamoso()">GERAR OUTRA VERSÃO 🔥</button>':''}
+<br><br><button onclick="copiar(this)">COPIAR</button>`;
+}
+
+function copiar(btn){
+let texto=btn.parentElement.innerText.replace("COPIAR","");
+navigator.clipboard.writeText(texto);
+alert("👻 Copiado!");
+}
+
+</script>
+
+</body>
+</html>
